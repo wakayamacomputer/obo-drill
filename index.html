@@ -102,7 +102,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:5px 4px;b
 <div id="me" hidden></div>
 <script>
 var DATA = /*__DATA__*/[];
-var CFG = {"appName": "おぼえるドリル", "classes": ["1J1", "1J2", "1J3", "1J4", "1C1", "1C2", "1IT1", "1IT2", "2J1", "2J2", "2J3", "2J4", "2C1", "2C2", "2IT1", "2IT2"], "idDigits": 8, "exam": {"date": "2026-12-06", "label": "2026年12月", "sectionMinPct": 32, "riskMemPct": 40, "goalPct": 75}, "practiceSize": 10, "mock": {"size": 20, "minutes": 15}, "appUrl": "https://wakayamacomputer.github.io/obo-drill/", "backend": "forms", "formsUrl": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WY5HKNvbwUa5G9SfM72L5srtmmj2W8lMjz40rjLNHnRUOEtTM01NUkxLQzBaTjAwTUVVVUdTQjhCOS4u&rb7394617033643b49014ad2468c66648={class}&r9b66feb34d3841c4a73dd85e6c26eaef={s4}&r47bc326348b54aa3b71a86ed14255342={session}&ra2a693963e144062960c3843f8993856={code}", "teacher": {"weeklyTargetMin": 120, "idleDays": 3}, "points": {"correct": 10, "wrong": 3, "levels": [0, 100, 250, 500, 900, 1500, 2300, 3300, 4600, 6200, 8200]}, "mockGate": {"lessons": {"goi": 3, "bunpo": 3, "kanji": 3}}, "lessonPass": 0.8, "plan": {"bufferDays": 14, "target": 0.15, "okRatio": 0.8, "closeRatio": 0.4, "minPerLesson": 10}, "rubyKeep": ["穏", "爪", "締", "耐", "詳", "珍", "傘", "恥", "伸", "怖", "契機", "丁", "乾", "凍", "勘", "卓", "咲", "奇", "奨", "宇", "宙", "幣", "弾", "徒", "拠", "旬", "暦", "株", "溶", "濯", "炊", "為", "睡", "瞬", "硬", "稼", "羊", "膨", "蔵", "診", "輝", "避", "鍋", "駄", "麦", "偶", "儲", "請"], "enc": {"salt": "1349559fd505169fe9a7cd8973d214fe", "it": 600000, "chk": "pgEKt8lCokAC60KVWtMzymuPAxBbI86ONAiq/gLM+DsYew==", "cv": "cbbcd3e6", "num": true, "len": 12}};
+var CFG = {"appName": "おぼえるドリル", "classes": ["1J1", "1J2", "1J3", "1J4", "1C1", "1C2", "1IT1", "1IT2", "2J1", "2J2", "2J3", "2J4", "2C1", "2C2", "2IT1", "2IT2"], "idDigits": 8, "exam": {"date": "2026-12-06", "label": "2026年12月", "sectionMinPct": 32, "riskMemPct": 40, "goalPct": 75}, "practiceSize": 10, "mock": {"size": 20, "minutes": 15}, "appUrl": "https://wakayamacomputer.github.io/obo-drill/", "backend": "forms", "formsUrl": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=WY5HKNvbwUa5G9SfM72L5srtmmj2W8lMjz40rjLNHnRUOEtTM01NUkxLQzBaTjAwTUVVVUdTQjhCOS4u&rb7394617033643b49014ad2468c66648={class}&r9b66feb34d3841c4a73dd85e6c26eaef={s4}&r47bc326348b54aa3b71a86ed14255342={session}&ra2a693963e144062960c3843f8993856={code}", "teacher": {"weeklyTargetMin": 120, "idleDays": 3}, "points": {"correct": 10, "wrong": 3, "levels": [0, 100, 250, 500, 900, 1500, 2300, 3300, 4600, 6200, 8200]}, "mockGate": {"lessons": {"goi": 3, "bunpo": 3, "kanji": 3}}, "lessonPass": 0.8, "plan": {"bufferDays": 14, "target": 0.15, "okRatio": 0.8, "closeRatio": 0.4, "minPerLesson": 10}, "rubyKeep": ["穏", "爪", "締", "耐", "詳", "珍", "傘", "恥", "伸", "怖", "契機", "丁", "乾", "凍", "勘", "卓", "咲", "奇", "奨", "宇", "宙", "幣", "弾", "徒", "拠", "旬", "暦", "株", "溶", "濯", "炊", "為", "睡", "瞬", "硬", "稼", "羊", "膨", "蔵", "診", "輝", "避", "鍋", "駄", "麦", "偶", "儲", "請"], "enc": {"salt": "1349559fd505169fe9a7cd8973d214fe", "it": 600000, "chk": "wlWNAUYmDPCSIGHbUBAs3iGftMgQ87uqVhL6lKNhKwRZ8Q==", "cv": "ce6523d0", "num": true, "len": 12}};
 var MOCK = /*__MOCK__*/{};
 var CARDS = /*__CARDS__*/[];
 var LESSONS = /*__LESSONS__*/{};   // {レッスンid: {s:科目, no:番号, t:タイトル}}
@@ -769,7 +769,29 @@ function heroCard() {
     '<li>' + T('{合格|ごうかく}したら、つぎの レッスンへ') + '<span class="s">Pass, then go to the next lesson / <span lang="vi">Đạt thì sang bài tiếp theo</span></span></li></ol>' +
     '<button class="btn red" id="hero-go">' + T('はじめる') + '：' + esc(nm) + '</button></div>';
 }
+/* 送っていない記録が2日以上たまったら、勉強の前に「記録を送る」画面を出す（「あとで」は、アプリを開いている間だけ有効） */
+var SEND_SKIP = false;
+function sendGate() {
+  if (SEND_SKIP || CFG.backend === 'none' || !ST.events.length) return false;
+  var unsent = ST.events.length - ST.sentUpTo;
+  if (unsent <= 0) return false;
+  var days = Math.floor((now() - ST.events[ST.sentUpTo].ts) / 86400000);
+  if (days < 2) return false;
+  showMenuBtn(true);
+  var times = Math.ceil(unsent / 40);
+  $app.innerHTML = '<h1>' + T('{先生|せんせい}に {記録|きろく}を {送|おく}ろう') + '</h1>' +
+    '<div class="card warn"><p><b>' + days + T('{日間|にちかん}') + '</b>' + T('、{記録|きろく}を {送|おく}っていません') + '（' + unsent + T('{問|もん}') + '）。</p>' +
+    '<p>' + T('{送|おく}らないと、{先生|せんせい}は あなたの {勉強|べんきょう}が わかりません。ランキングにも {入|はい}りません。') + '</p>' +
+    '<p>' + T('「{記録|きろく}を {送|おく}る」→ Formsで<b>「{送信|そうしん}」</b>を おしてください。').replace(/&lt;b&gt;/g, '<b>').replace(/&lt;\/b&gt;/g, '</b>') + '</p>' +
+    (times > 1 ? '<p class="sub">' + T('{記録|きろく}が {多|おお}いので、あと ') + times + T('{回|かい} {送|おく}ります。') + '</p>' : '') +
+    '<button class="btn red" id="gsend">' + T('{記録|きろく}を {送|おく}る') + '</button></div>' +
+    '<button class="btn" id="gskip" style="font-size:13px">' + T('あとで（{今|いま}は {送|おく}れない）') + '</button>';
+  document.getElementById('gsend').onclick = function () { sendRecords(true); };
+  document.getElementById('gskip').onclick = function () { SEND_SKIP = true; viewHome(); };
+  return true;
+}
 function viewHome() {
+  if (sendGate()) return;
   showMenuBtn(true);
   var dl = daysLeft(CFG.exam.date, now());
   var h = '<div class="row"><h1>おぼえるドリル</h1><span class="sub">' + U.cls + '-' + U.s4 + '</span></div>';
